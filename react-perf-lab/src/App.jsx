@@ -3,12 +3,14 @@ import Controls from './components/Controls';
 import ListV0 from './versions/ListV0';
 import ListV1 from './versions/ListV1';
 import ListV2 from './versions/ListV2';
+import ListV3 from './versions/ListV3';
 
-const LISTS = { V0: ListV0, V1: ListV1, V2: ListV2 };
+const LISTS = { V0: ListV0, V1: ListV1, V2: ListV2, V3: ListV3 };
 const LABELS = {
   V0: 'V0 · Baseline',
   V1: 'V1 · React.memo',
   V2: 'V2 · memo + useMemo + useCallback',
+  V3: 'V3 · V2 + virtualization (react-window)',
 };
 
 export default function App() {
