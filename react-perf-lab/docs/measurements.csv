@@ -1,1 +1,6 @@
 version,scenario,dataset,run,commit_ms,mode,notes
+V1,S3,10k,1,603.3,dev,
+V1,S3,10k,2,525.2,dev,
+V1,S3,10k,3,526.3,dev,
+V1,S3,10k,4,522.7,dev,
+V1,S3,10k,5,529.1,dev,
