@@ -4,3 +4,21 @@ V1,S3,10k,2,525.2,dev,
 V1,S3,10k,3,526.3,dev,
 V1,S3,10k,4,522.7,dev,
 V1,S3,10k,5,529.1,dev,
+V1,S3,10k,1,603.3,dev,
+V1,S3,10k,2,525.2,dev,
+V1,S3,10k,3,526.3,dev,
+V1,S3,10k,4,522.7,dev,
+V1,S3,10k,5,529.1,dev,
+V0,S3,10k,1,637.7,dev,
+V0,S3,10k,2,518.9,dev,
+V0,S3,10k,3,522.7,dev,
+V0,S3,10k,4,425.3,dev,
+V0,S3,10k,5,531.9,dev,EOF
+git add docs && git commit -m "docs: add V1 S3 measurements (dev mode, Chrome)"
+cd ~/Downloads/webgk/react-perf-lab
+cat >> docs/measurements.csv << 'EOF'
+V1,S3,10k,1,603.3,dev,
+V1,S3,10k,2,525.2,dev,
+V1,S3,10k,3,526.3,dev,
+V1,S3,10k,4,522.7,dev,
+V1,S3,10k,5,529.1,dev,
