@@ -14,6 +14,7 @@ export default function Controls(props) {
           <option value="1k">1,000</option>
           <option value="10k">10,000</option>
           <option value="50k">50,000</option>
+          <option value="full">98,666 (Full Olist)</option>
         </select>
       </label>
 
@@ -37,9 +38,16 @@ export default function Controls(props) {
 
       <label>
         Status
-        <select value={props.status} onChange={e => props.onStatusChange(e.target.value)}>
-          <option>All</option>
-          {props.statuses.map(s => <option key={s}>{s}</option>)}
+        <select
+          id="status-filter"
+          data-testid="status-filter"
+          value={props.status}
+          onChange={e => props.onStatusChange(e.target.value)}
+        >
+          <option value="All">All</option>
+          {props.statuses.map(s => (
+            <option key={s} value={s}>{s}</option>
+          ))}
         </select>
       </label>
 

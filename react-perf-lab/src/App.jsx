@@ -34,6 +34,22 @@ export default function App() {
   const [counter, setCounter] = useState(0);
 
   const metricsRef = useRef(null);
+  // Expose controlled React state for benchmark experiments.
+  useEffect(() => {
+    window.__benchControls = {
+      version,
+      size,
+      status,
+      loading,
+      error,
+      orderCount: orders.length,
+      setStatus,
+    };
+
+    return () => {
+      delete window.__benchControls;
+    };
+  }, [version, size, status, loading, error, orders]);
 
   useEffect(() => {
     let cancelled = false;
@@ -81,10 +97,22 @@ export default function App() {
   // Ghi thời gian render mỗi lần commit vào ref và window.__renderLog.
   // KHÔNG dùng setState ở đây, vì sẽ gây thêm một lần render làm sai số liệu.
   const handleRender = useCallback((id, phase, actualDuration) => {
-    const entry = { version: id, phase, ms: Number(actualDuration.toFixed(2)) };
+    const pending = window.__benchPending;
+  
+    const entry = {
+      version: id,
+      phase,
+      ms: actualDuration,
+      timestamp: performance.now(),
+      benchToken: pending?.token ?? null,
+      benchAction: pending?.action ?? null,
+    };
+  
     (window.__renderLog ??= []).push(entry);
+  
     if (metricsRef.current) {
-      metricsRef.current.textContent = `${id} · ${phase} · ${entry.ms} ms`;
+      metricsRef.current.textContent =
+        `${id} · ${phase} · ${actualDuration.toFixed(2)} ms`;
     }
   }, []);
 
