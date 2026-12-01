@@ -27,3 +27,7 @@ dist-ssr
 data-raw/
 .DS_Store
 public/data/orders-50k.json
+
+# build profiling và dữ liệu lớn (sinh lại bằng npm run gen-data)
+dist-profiling/
+public/data/orders-full.json
