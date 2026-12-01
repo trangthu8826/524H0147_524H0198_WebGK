@@ -30,7 +30,11 @@ export default function Controls(props) {
 
       <label>
         Category
-        <select value={props.category} onChange={e => props.onCategoryChange(e.target.value)}>
+        <select
+          id="category-filter"
+          value={props.category}
+          onChange={e => props.onCategoryChange(e.target.value)}
+        >
           <option>All</option>
           {props.categories.map(c => <option key={c}>{c}</option>)}
         </select>

@@ -40,16 +40,18 @@ export default function App() {
       version,
       size,
       status,
+      category,
       loading,
       error,
       orderCount: orders.length,
       setStatus,
+      setCategory,
     };
 
     return () => {
       delete window.__benchControls;
     };
-  }, [version, size, status, loading, error, orders]);
+  }, [version, size, status, category, loading, error, orders]);
 
   useEffect(() => {
     let cancelled = false;
