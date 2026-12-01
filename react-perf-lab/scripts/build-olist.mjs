@@ -77,7 +77,9 @@ for (let i = rows.length - 1; i > 0; i--) {
 }
 
 fs.mkdirSync('public/data', { recursive: true });
-for (const [label, n] of [['1k', 1000], ['10k', 10000], ['50k', 50000]]) {
+for (const [label, n] of [['1k', 1000], ['10k', 10000], ['50k', 50000],
+    ['full', rows.length]
+]) {
   const data = rows.slice(0, n).map((r, i) => ({ id: i + 1, ...r }));
   fs.writeFileSync(`public/data/orders-${label}.json`, JSON.stringify(data));
   console.log(`orders-${label}.json: ${data.length} rows`);
