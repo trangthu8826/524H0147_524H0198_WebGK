@@ -33,11 +33,11 @@ for ax, (scenario, title) in zip(axes, scenarios.items()):
 
     median_bars = ax.barh(
         [y - 0.18 for y in positions], median,
-        height=0.32, color="#155382", label="Median",
+        height=0.32, color="#9CC9EB", label="Median",
     )
     p95_bars = ax.barh(
         [y + 0.18 for y in positions], p95,
-        height=0.32, color="#79c0c8", label="P95",
+        height=0.32, color="#F3B7CF", label="P95",
     )
 
     ax.bar_label(median_bars, fmt="%.2f", padding=3, fontsize=8)
