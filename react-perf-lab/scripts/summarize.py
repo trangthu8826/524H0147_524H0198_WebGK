@@ -3,7 +3,7 @@ import csv, glob, math, os, statistics as st
 SIZE_ORDER = {'1k': 0, '10k': 1, '50k': 2, 'full': 3}
 
 rows = []
-for path in glob.glob('docs/data/benchmark-S[23]-V*-*.csv'):
+for path in glob.glob('docs/data/benchmark-S[123]-V*-10k.csv'):
     name = os.path.basename(path)  # benchmark-S2-V0-10k.csv
     parts = name[:-4].split('-')
     if len(parts) != 4:
