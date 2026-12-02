@@ -20,7 +20,10 @@ export default function App() {
     const v = new URLSearchParams(window.location.search).get('v');
     return v && LISTS[v] ? v : 'V0';
   });
-  const [size, setSize] = useState('10k');
+  const [size, setSize] = useState(() => {
+    const s = new URLSearchParams(window.location.search).get('size');
+    return ['1k', '10k', '50k', 'full'].includes(s) ? s : '10k';
+  });
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
