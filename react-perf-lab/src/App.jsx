@@ -4,13 +4,15 @@ import ListV0 from './versions/ListV0';
 import ListV1 from './versions/ListV1';
 import ListV2 from './versions/ListV2';
 import ListV3 from './versions/ListV3';
+import ListV4 from './versions/ListV4';
 
-const LISTS = { V0: ListV0, V1: ListV1, V2: ListV2, V3: ListV3 };
+const LISTS = { V0: ListV0, V1: ListV1, V2: ListV2, V3: ListV3, V4: ListV4 };
 const LABELS = {
   V0: 'V0 · Baseline',
   V1: 'V1 · React.memo',
   V2: 'V2 · memo + useMemo + useCallback',
   V3: 'V3 · V2 + virtualization (react-window)',
+  V4: 'V4 · V2 + memo(List)',
 };
 
 export default function App() {
@@ -91,10 +93,10 @@ export default function App() {
     window.history.replaceState(null, '', `?v=${v}`);
   };
 
-  const handleSort = key => {
+  const handleSort = useCallback(key => {
     if (key === sortKey) setSortDir(d => (d === 'asc' ? 'desc' : 'asc'));
     else { setSortKey(key); setSortDir('asc'); }
-  };
+  }, [sortKey]);
 
   // Ghi thời gian render mỗi lần commit vào ref và window.__renderLog.
   // KHÔNG dùng setState ở đây, vì sẽ gây thêm một lần render làm sai số liệu.
