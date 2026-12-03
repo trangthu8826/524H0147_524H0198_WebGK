@@ -1,8 +1,12 @@
 # Orders Dashboard — React Performance Lab
 
-A midterm project for the Web Programming course. The dashboard displays orders from the Olist dataset and compares render times across five React list implementations.
+A MIDTERM ESSAY & PRACTICAL PROJECT (Topic 3: React) for the Web Programming course. The dashboard displays orders from the Olist dataset and compares render times across five React list implementations.
 
 Users can search by city, filter by category and status, sort by clicking column headers, and select a row. The dashboard also lets users switch between list implementations and dataset sizes.
+
+### Members
+Phan Thu Trang - 524H0198
+Nguyễn Thái Cầm - 524H0147
 
 ## Getting started
 
